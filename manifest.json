@@ -1,0 +1,8 @@
+{
+ "manifest_version":3,"name":"GridPort • Airtable Copy & Export","version":"2.0.0",
+ "description":"Preview copied Airtable cells, check headers, edit locally and export to Excel, Google Sheets or JPG.",
+ "permissions":["activeTab","scripting","storage","clipboardWrite"],
+ "action":{"default_title":"GridPort — Open table editor"},
+ "background":{"service_worker":"worker.js"},
+ "icons":{"16":"16.png","32":"32.png","48":"48.png","128":"128.png"}
+}

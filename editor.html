@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GridPort • Table editor</title><link rel="stylesheet" href="style.css">
+<header><img src="48.png" width="36" alt=""><b>GridPort</b><span>Table editor · 2.0</span><small>Local workspace</small></header>
+<main><section id="start">
+<div class="tag">01 &nbsp; / &nbsp; IMPORT</div><h1>Bring in your Airtable data</h1>
+<div class="bar"><label>Import from <select id="source"><option value="view">Current view / sheet</option><option value="table">Entire table</option><option value="all">Selected cells</option></select></label></div>
+<p id="guide"></p>
+<p id="info"></p>
+<div class="bar"><button id="native" hidden>Download view CSV from Airtable</button><button id="fileBtn">Open Airtable CSV</button><input type="file" id="file" hidden accept=".csv,text/csv"><span>or paste copied cells below</span></div>
+<textarea id="paste" placeholder="Click here and press Ctrl + V (⌘ + V on Mac)" autofocus aria-label="Paste Airtable cells"></textarea>
+<div class="bar"><label><input type="checkbox" id="first"> First row contains headers</label><button id="example">Try sample data</button><button id="preview" class="primary">Preview table →</button></div>
+</section>
+<section id="work" hidden>
+<div class="bar"><input id="name" value="Airtable export" aria-label="Export name"><span id="stats"></span><button id="reset">New import</button></div>
+<div class="bar tools"><button id="head">Set headers</button><button id="promote">Use first row as headers</button><button id="append">Append copied rows</button><button id="add">+ Row</button><button id="col">+ Column</button><button id="undo">Undo</button></div>
+<div id="grid"></div>
+<div class="bar"><span id="page"></span><button id="prev">Previous</button><button id="next">Next</button></div>
+<div class="box">
+<div class="bar"><strong>Export range</strong>
+<select id="scope"><option value="all">All imported records</option><option value="page">This preview page only</option><option value="view">Current Airtable view</option><option value="table">Entire Airtable table</option></select><span id="range"></span></div>
+<div id="verify"><label><input type="checkbox" id="verified"> <span id="confirmScope"></span></label>
+<div class="bar"><label>Expected records <input id="expected" type="number" min="0" placeholder="Optional"></label><label>Expected columns <input id="fields" type="number" min="1" placeholder="Optional"></label></div></div></div>
+<div class="bar exports"><button id="csv">Download CSV</button><button id="copy">Copy with headers</button><button id="sheets">Copy & open Google Sheets ↗</button><button id="jpg">Download JPG</button><button id="excel" class="primary">Download Excel</button></div>
+<p>Click any cell or heading to edit. Check the selected range before downloading. Changes stay in this tab and disappear when you close it.</p>
+</section>
+<div id="msg" role="status"></div></main>
+<dialog id="dialog"><h2>Check column headers</h2><p id="tip"></p><select id="detected" aria-label="Detected headers"></select><div class="bar"><select id="presets" aria-label="Saved headers"></select><button id="forget">Remove set</button></div><textarea id="names" aria-label="Headers"></textarea><div class="bar"><input id="presetName" placeholder="Name this header set" aria-label="Set name"><button id="store">Save headers</button></div><p id="check"></p><div class="bar"><button id="cancel">Cancel</button><button id="apply" class="primary">Apply headers</button></div></dialog>
+<dialog id="more"><h2>Append rows</h2><p>Paste another batch in the same column order. Skip repeated records when selecting. GridPort keeps duplicates.</p><textarea id="batch" placeholder="Paste tab-separated rows"></textarea><label><input id="repeated" type="checkbox"> Omit repeated header row</label><p id="batchMsg"></p><div class="bar"><button id="dismiss">Cancel</button><button id="join" class="primary">Append</button></div></dialog>
+<script src="scope.js"></script><script src="data.js"></script><script src="image.js"></script><script src="app.js"></script></html>

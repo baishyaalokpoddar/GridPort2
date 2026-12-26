@@ -1,0 +1,66 @@
+GridPort 2.0 | Chrome extension
+
+UPDATE FROM 1.0
+Extract this ZIP. Replace the contents of the old GridPort extension folder
+with the contents of GridPort2, including manifest.json. Go to chrome://extensions
+and click Reload on GridPort. Refresh the Airtable tab. For a new installation,
+enable Developer mode, choose Load unpacked and select GridPort2. Disable
+the old version if you installed both.
+
+HEADERS WITHOUT COPYING THE HEADER ROW
+Open the Airtable grid in its own tab and click GridPort. Leave the grid in
+front until the editor opens. GridPort tries to read rendered field labels,
+scrolls a detectable wide grid horizontally, then restores its position.
+Choose Current view, Entire table or Selected cells.
+
+A. When allowed, use Download view CSV from Airtable. This tries the enabled
+   English Download CSV control. If absent, use the arrow next to the view
+   name in Airtable and choose Download CSV if offered. Open Airtable CSV in
+   GridPort to import the first row as field names. Use the original file.
+B. For copy-only access, select the grid cells, copy and paste them into the
+   editor. Leave First row contains headers OFF for records without headings.
+   Click Preview table. Check the suggested names against the visible fields.
+   Select the correct starting field if copying a subset. Adjust the order or
+   type missing labels one per line. Do not use a record as the header.
+   To reuse these labels, enter a set name, Save headers, then Apply headers.
+   Next time choose the saved set with matching column count in Set headers.
+   Only header sets are stored in this Chrome profile. Do not save private
+   record values as labels. Use Remove set to delete a saved set.
+
+WHAT IS INCLUDED
+This preview page only exports up to 50 displayed records plus the headers.
+All imported records exports every imported page, including local edits.
+Current Airtable view requires importing all visible records and columns in
+that view. Entire Airtable table requires an unfiltered view with every
+needed field visible. The native CSV button always targets the current view.
+The range selector does not fetch missing records. If the owner shared only
+a filtered view, ask for an unfiltered export to obtain the full table.
+Append copied rows combines batches in matching column order. Overlaps are
+kept. Verify counts against Airtable, enter expected totals if known and
+confirm completeness. Counts cannot detect duplicates or incorrect order.
+Only permitted exports and copied data are supported. Embedded, canvas-based
+or localized pages may need manual labels. No API tokens are required.
+
+EXPORT
+CSV includes headers. Formula-like prefixes are escaped as for clipboard output.
+Excel creates an XLSX workbook with filters and a frozen header. Values are
+stored as text to preserve formatting such as leading zeros. Excel limits
+each cell to 32,767 characters.
+Copy with headers writes tab-separated text. For Google Sheets, choose Copy
+& open Google Sheets, sign in if needed, select A1 and paste. For sensitive
+IDs select Format > Number > Plain text before pasting, or import the XLSX.
+Spreadsheet-like formulas and numbers beginning with + or - receive a
+protective apostrophe in clipboard output. It may show in plain text apps.
+JPG uses wrapped text. Larger tables download as a ZIP of numbered JPGs,
+up to seven columns per image. Match row numbers across images. Long rows
+may continue on another image.
+
+SCOPE
+Only the copied selection is imported. The extension can suggest rendered
+Airtable headers on click. Scrolled-off fields and some shared or embedded
+views may need manual headings. Only copied text is exported, including any
+attachment links present in the text. It does not fetch attachments, read
+hidden records, override copy restrictions or change Airtable.
+Edits are local to the open tab. Export before closing or refreshing.
+No data is automatically uploaded. Pasting into Sheets shares it with your
+Google account. Choose a destination permitted for the data you are copying.
